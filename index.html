@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta de Amor Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, #fdf2f8 0%, #f3e8ff 30%, #fef7cd 70%, #f5f5dc 100%);
+            position: relative;
+            overflow-x: hidden;
+            opacity: 0;
+            animation: fadeIn 2s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .romantic-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .paper-texture {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 15% 85%, rgba(255, 182, 193, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 15%, rgba(196, 181, 253, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 45% 45%, rgba(255, 228, 225, 0.06) 0%, transparent 50%);
+            filter: blur(0.8px);
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .floating-heart, .floating-flower {
+            position: absolute;
+            opacity: 0.15;
+            animation: floatUp 20s infinite ease-in-out;
+        }
+
+        .floating-heart {
+            color: rgba(255, 182, 193, 0.4);
+            font-size: 14px;
+        }
+
+        .floating-flower {
+            font-size: 16px;
+            color: rgba(196, 181, 253, 0.4);
+        }
+
+        .floating-heart:nth-child(1) { left: 5%; animation-delay: 0s; }
+        .floating-heart:nth-child(2) { left: 25%; animation-delay: 3s; }
+        .floating-heart:nth-child(3) { left: 45%; animation-delay: 6s; }
+        .floating-heart:nth-child(4) { left: 65%; animation-delay: 9s; }
+        .floating-heart:nth-child(5) { left: 85%; animation-delay: 12s; }
+        .floating-flower:nth-child(6) { left: 15%; animation-delay: 2s; }
+        .floating-flower:nth-child(7) { left: 35%; animation-delay: 5s; }
+        .floating-flower:nth-child(8) { left: 55%; animation-delay: 8s; }
+        .floating-flower:nth-child(9) { left: 75%; animation-delay: 11s; }
+        .floating-flower:nth-child(10) { left: 95%; animation-delay: 14s; }
+
+        @keyframes floatUp {
+            0%, 100% { 
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10%, 90% {
+                opacity: 0.15;
+            }
+            50% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .couple-avatars {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: slideDown 1.5s ease-out 0.5s forwards;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffb6c1, #dda0dd);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 182, 193, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .avatar:hover {
+            transform: scale(1.1);
+        }
+
+        .avatar.female {
+            background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+        }
+
+        .avatar.male {
+            background: linear-gradient(135deg, #dda0dd, #c8a2c8);
+        }
+
+        .relationship-counter {
+            text-align: center;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: slideDown 1.5s ease-out 1s forwards;
+        }
+
+        .counter-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #8b5a5a;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .counter-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.2);
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .counter-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .counter-number {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #8b5a5a;
+            line-height: 1;
+        }
+
+        .counter-label {
+            font-size: 0.9rem;
+            color: #6b5b73;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.2rem;
+        }
+
+        .counter-divider {
+            font-size: 1.5rem;
+            animation: heartPulse 3s ease-in-out infinite;
+        }
+
+        .site-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #8b5a5a;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            animation: fadeInUp 1.5s ease-out 1s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .letter-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 3rem;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 
+                0 25px 50px rgba(255, 182, 193, 0.15),
+                0 15px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 182, 193, 0.2);
+            position: relative;
+            transition: all 0.4s ease;
+            opacity: 0;
+            animation: scaleIn 1.5s ease-out 1.5s forwards;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .letter-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 35px 70px rgba(255, 182, 193, 0.25),
+                0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .letter-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ffb6c1, #dda0dd, #ffeaa7);
+            border-radius: 27px;
+            z-index: -1;
+            opacity: 0.2;
+        }
+
+        .letter-content {
+            color: #6b5b73;
+            line-height: 1.9;
+            font-size: 1.2rem;
+            text-align: justify;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .music-button {
+            position: absolute;
+            top: -25px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+            border: none;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.4);
+            transition: all 0.3s ease;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .music-button:hover {
+            transform: scale(1.2);
+            box-shadow: 0 12px 30px rgba(255, 107, 157, 0.6);
+        }
+
+        .music-button:active {
+            transform: scale(0.95);
+            animation: pulse 0.3s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .music-button.playing {
+            background: linear-gradient(135deg, #ff4757, #ff6b9d);
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .signature-section {
+            margin-top: 3rem;
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 182, 193, 0.3);
+        }
+
+        .couple-names {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #8b5a5a;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .heart-divider {
+            color: #ffb6c1;
+            font-size: 1.5rem;
+            animation: heartPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .date {
+            font-size: 1rem;
+            color: #9ca3af;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .site-title {
+                font-size: 2.5rem;
+            }
+            
+            .letter-card {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .letter-content {
+                font-size: 1.1rem;
+            }
+            
+            .couple-avatars {
+                gap: 1.5rem;
+            }
+            
+            .avatar {
+                width: 70px;
+                height: 70px;
+                font-size: 1.8rem;
+            }
+            
+            .counter-display {
+                gap: 1rem;
+                padding: 1rem 1.5rem;
+                max-width: 250px;
+            }
+            
+            .counter-number {
+                font-size: 2rem;
+            }
+            
+            .counter-title {
+                font-size: 1.3rem;
+            }
+            
+            .couple-names {
+                font-size: 1.5rem;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .music-button {
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .site-title {
+                font-size: 2rem;
+            }
+            
+            .letter-card {
+                padding: 1.5rem;
+            }
+            
+            .letter-content {
+                font-size: 1rem;
+                text-align: left;
+            }
+            
+            .counter-display {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                padding: 1rem;
+                max-width: 280px;
+            }
+            
+            .counter-item {
+                min-width: 60px;
+            }
+            
+            .counter-divider {
+                font-size: 1.2rem;
+            }
+            
+            .counter-number {
+                font-size: 1.8rem;
+            }
+            
+            .counter-title {
+                font-size: 1.2rem;
+            }
+            
+            .couple-names {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Efeitos de brilho */
+        .glow-effect {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 182, 193, 0.1) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            animation: gentleGlow 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes gentleGlow {
+            0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        /* Álbum de fotos flutuante */
+        .photo-album {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .photo-frame {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(255, 182, 193, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            background: white;
+            animation: floatPhotos 15s infinite linear;
+            opacity: 0.8;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-frame:nth-child(1) { 
+            left: 10%; 
+            animation-duration: 18s;
+        }
+        .photo-frame:nth-child(2) { 
+            left: 25%; 
+            animation-duration: 20s;
+        }
+        .photo-frame:nth-child(3) { 
+            left: 40%; 
+            animation-duration: 16s;
+        }
+        .photo-frame:nth-child(4) { 
+            left: 55%; 
+            animation-duration: 22s;
+        }
+        .photo-frame:nth-child(5) { 
+            left: 70%; 
+            animation-duration: 19s;
+        }
+        .photo-frame:nth-child(6) { 
+            left: 85%; 
+            animation-duration: 17s;
+        }
+
+        @keyframes floatPhotos {
+            0% { 
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% { 
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="romantic-background">
+        <div class="paper-texture"></div>
+        <div class="glow-effect"></div>
+        
+        <div class="floating-elements">
+            <div class="floating-heart">♡</div>
+            <div class="floating-heart">♡</div>
+            <div class="floating-heart">♡</div>
+            <div class="floating-heart">♡</div>
+            <div class="floating-heart">♡</div>
+            <div class="floating-flower">🌸</div>
+            <div class="floating-flower">🌺</div>
+            <div class="floating-flower">🌸</div>
+            <div class="floating-flower">🌺</div>
+            <div class="floating-flower">🌸</div>
+        </div>
+    </div>
+    
+    <!-- Álbum de fotos flutuante -->
+    <div class="photo-album">
+        <div class="photo-frame" style="animation-delay: 0s;">
+            <img src="imagens/foto1.png" alt="Memória 1" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNmZmI2YzEiLz48dGV4dCB4PSI1MCIgeT0iNTUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIzMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfkZg8L3RleHQ+PC9zdmc+';">
+        </div>
+        <div class="photo-frame" style="animation-delay: 2s;">
+            <img src="imagens/foto2.png" alt="Memória 2" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNkZGEwZGQiLz48dGV4dCB4PSI1MCIgeT0iNTUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIzMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfkZo8L3RleHQ+PC9zdmc+';">
+        </div>
+        <div class="photo-frame" style="animation-delay: 4s;">
+            <img src="imagens/foto3.png" alt="Memória 3" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNmZmM5YzEiLz48dGV4dCB4PSI1MCIgeT0iNTUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIzMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfkZw8L3RleHQ+PC9zdmc+';">
+        </div>
+        <div class="photo-frame" style="animation-delay: 6s;">
+            <img src="imagens/foto4.png" alt="Memória 4" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNmZmU0ZTEiLz48dGV4dCB4PSI1MCIgeT0iNTUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIzMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfkZ48L3RleHQ+PC9zdmc+';">
+        </div>
+        <div class="photo-frame" style="animation-delay: 8s;">
+            <img src="imagens/foto5.png" alt="Memória 5" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNmZmRkZTEiLz48dGV4dCB4PSI1MCIgeT0iNTUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIzMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfkZ88L3RleHQ+PC9zdmc+';">
+        </div>
+        <div class="photo-frame" style="animation-delay: 10s;">
+            <img src="imagens/foto6.png" alt="Memória 6" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNlZGU5ZmUiLz48dGV4dCB4PSI1MCIgeT0iNTUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIzMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfkZ08L3RleHQ+PC9zdmc+';">
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="couple-avatars">
+            <div class="avatar female">
+                <img src="imagens/foto-ela.png" alt="Ela" onerror="this.style.display='none'; this.parentElement.innerHTML='👩';">
+            </div>
+            <div class="avatar male">
+                <img src="imagens/foto-ele.png" alt="Ele" onerror="this.style.display='none'; this.parentElement.innerHTML='👨';">
+            </div>
+        </div>
+        
+        <div class="relationship-counter">
+            <div class="counter-title">Juntos há</div>
+            <div class="counter-display">
+                <div class="counter-item">
+                    <span class="counter-number" id="years">5</span>
+                    <span class="counter-label">Anos</span>
+                </div>
+                <div class="counter-divider">💕</div>
+                <div class="counter-item">
+                    <span class="counter-number" id="days">19</span>
+                    <span class="counter-label">Dias</span>
+                </div>
+                <div class="counter-divider">💕</div>
+                <div class="counter-item">
+                    <span class="counter-number" id="seconds">0</span>
+                    <span class="counter-label">Segundos</span>
+                </div>
+            </div>
+        </div>
+        
+        <h1 class="site-title">Carta de Amor Digital</h1>
+        
+        <div class="letter-card">
+            <button class="music-button" onclick="toggleMusic()" title="Tocar música romântica">
+                🎵
+            </button>
+            
+            <div class="letter-content">
+                <p>Meu amor,</p>
+                <p>Cada dia ao seu lado é uma nova página em nossa história de amor. Suas palavras são melodias que ecoam em meu coração, e seu sorriso é a luz que ilumina meus dias mais escuros.</p>
+                <p>Nesta carta digital, quero eternizar meus sentimentos por você. Que nossa conexão transcenda o tempo e o espaço, permanecendo viva em cada batimento do meu coração.</p>
+                <p>Com todo meu amor e carinho, hoje e sempre...</p>
+            </div>
+            
+            <div class="signature-section">
+                <div class="couple-names">
+                    <span>Katiana</span>
+                    <span class="heart-divider">💕</span>
+                    <span>Hiôsten</span>
+                </div>
+                <div class="date">26 de Setembro, 2025</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isPlaying = false;
+        
+        function toggleMusic() {
+            const button = document.querySelector('.music-button');
+            
+            if (!isPlaying) {
+                button.classList.add('playing');
+                button.innerHTML = '🎶';
+                button.title = 'Pausar música';
+                isPlaying = true;
+                
+                // Simula reprodução de música (em um projeto real, você integraria com uma API de música)
+                console.log('Tocando música romântica...');
+            } else {
+                button.classList.remove('playing');
+                button.innerHTML = '🎵';
+                button.title = 'Tocar música romântica';
+                isPlaying = false;
+                
+                console.log('Música pausada');
+            }
+        }
+        
+        // Efeito de entrada suave para elementos
+        window.addEventListener('load', function() {
+            const elements = document.querySelectorAll('.couple-avatars, .site-title, .letter-card');
+            elements.forEach((element, index) => {
+                setTimeout(() => {
+                    element.style.opacity = '1';
+                }, index * 200);
+            });
+        });
+        
+        // Efeito de hover nos avatares
+        document.querySelectorAll('.avatar').forEach(avatar => {
+            avatar.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.1) rotate(5deg)';
+            });
+            
+            avatar.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+        
+        // Contador de segundos em tempo real
+        let secondsCounter = 0;
+        const secondsElement = document.getElementById('seconds');
+        
+        function updateSeconds() {
+            secondsCounter++;
+            secondsElement.textContent = secondsCounter;
+            
+            // Efeito de pulsação no número
+            secondsElement.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                secondsElement.style.transform = 'scale(1)';
+            }, 100);
+        }
+        
+        // Atualiza os segundos a cada segundo
+        setInterval(updateSeconds, 1000);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9856c0510587f61b',t:'MTc1ODkzMTU0Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
